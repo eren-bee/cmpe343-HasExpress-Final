@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="edu.khas.cmpe343.ui.AdminPanelController"
+      spacing="8"
+      styleClass="view-container">
+    <padding>
+        <Insets top="10" right="12" bottom="10" left="12"/>
+    </padding>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="%admin.title" styleClass="section-title" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+        <Button fx:id="refreshButton" text="%action.refresh" onAction="#onRefresh" styleClass="secondary-button"/>
+    </HBox>
+
+    <Label fx:id="statusLabel" text="" styleClass="status-message" wrapText="true"/>
+
+    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+        <tabs>
+            <Tab text="%admin.tab.sellers">
+                <VBox spacing="8">
+                    <padding><Insets top="8" right="4" bottom="4" left="4"/></padding>
+                    <HBox spacing="8">
+                        <Button text="%admin.action.approve" onAction="#onApproveSeller" styleClass="primary-button"/>
+                        <Button text="%admin.action.reject" onAction="#onRejectSeller" styleClass="secondary-button"/>
+                    </HBox>
+                    <TableView fx:id="pendingSellersTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="pendUserCol" text="%admin.col.username" prefWidth="110"/>
+                            <TableColumn fx:id="pendNameCol" text="%admin.col.fullname" prefWidth="160"/>
+                            <TableColumn fx:id="pendStoreCol" text="%admin.col.store" prefWidth="180"/>
+                            <TableColumn fx:id="pendStatusCol" text="%orders.col.status" prefWidth="100"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <Tab text="%admin.tab.users">
+                <VBox spacing="8">
+                    <padding><Insets top="8" right="4" bottom="4" left="4"/></padding>
+                    <HBox spacing="6" alignment="CENTER_LEFT">
+                        <TextField fx:id="banReasonField" promptText="%admin.ban.reason" HBox.hgrow="ALWAYS"/>
+                        <Button text="%admin.action.ban" onAction="#onBanUser" styleClass="primary-button"/>
+                        <Button text="%admin.action.unban" onAction="#onUnbanUser" styleClass="secondary-button"/>
+                    </HBox>
+                    <TableView fx:id="usersTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="uUsernameCol" text="%admin.col.username" prefWidth="105"/>
+                            <TableColumn fx:id="uFullNameCol" text="%admin.col.fullname" prefWidth="150"/>
+                            <TableColumn fx:id="uRoleCol" text="%admin.col.role" prefWidth="85"/>
+                            <TableColumn fx:id="uBannedCol" text="%admin.col.banned" prefWidth="80"/>
+                        </columns>
+                    </TableView>
+                    <HBox spacing="6" alignment="CENTER_LEFT">
+                        <TextField fx:id="carrierUserField" promptText="%admin.carrier.username" prefWidth="95"/>
+                        <PasswordField fx:id="carrierPassField" promptText="%admin.carrier.password" prefWidth="95"/>
+                        <TextField fx:id="carrierNameField" promptText="%admin.carrier.name" prefWidth="90"/>
+                        <TextField fx:id="carrierSurnameField" promptText="%admin.carrier.surname" prefWidth="90"/>
+                        <Button text="%admin.action.create_carrier" onAction="#onCreateCarrier" styleClass="primary-button"/>
+                    </HBox>
+                </VBox>
+            </Tab>
+
+            <Tab text="%admin.tab.products">
+                <VBox spacing="8">
+                    <padding><Insets top="8" right="4" bottom="4" left="4"/></padding>
+                    <TableView fx:id="productsTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="pNameCol" text="%orders.col.product" prefWidth="180"/>
+                            <TableColumn fx:id="pSellerCol" text="%admin.col.seller" prefWidth="130"/>
+                            <TableColumn fx:id="pCatCol" text="%admin.col.category" prefWidth="120"/>
+                            <TableColumn fx:id="pPriceCol" text="%orders.col.unit_price" prefWidth="80"/>
+                            <TableColumn fx:id="pStockCol" text="%admin.col.stock" prefWidth="60"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <Tab text="%admin.tab.reports">
+                <VBox spacing="8">
+                    <padding><Insets top="8" right="4" bottom="4" left="4"/></padding>
+                    <HBox spacing="8">
+                        <TextField fx:id="reportNoteField" promptText="%admin.report.note" HBox.hgrow="ALWAYS"/>
+                        <Button text="%admin.action.resolve_action" onAction="#onResolveActionTaken" styleClass="primary-button"/>
+                        <Button text="%admin.action.dismiss" onAction="#onDismissReport" styleClass="secondary-button"/>
+                    </HBox>
+                    <TableView fx:id="reportsTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="rReporterCol" text="%admin.col.reporter" prefWidth="115"/>
+                            <TableColumn fx:id="rReportedCol" text="%admin.col.reported" prefWidth="115"/>
+                            <TableColumn fx:id="rReasonCol" text="%admin.col.reason" prefWidth="210"/>
+                            <TableColumn fx:id="rStatusCol" text="%orders.col.status" prefWidth="100"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <Tab text="%admin.tab.campaigns">
+                <VBox spacing="8">
+                    <padding><Insets top="8" right="4" bottom="4" left="4"/></padding>
+                    <HBox spacing="6">
+                        <TextField fx:id="campNameField" promptText="%admin.camp.name" HBox.hgrow="ALWAYS"/>
+                        <ComboBox fx:id="campTargetCombo" prefWidth="125"/>
+                        <ComboBox fx:id="campCategory" prefWidth="175"/>
+                        <TextField fx:id="campProductId" promptText="%camp.product" prefWidth="100"/>
+                    </HBox>
+                    <HBox spacing="6">
+                        <TextField fx:id="campStartField" promptText="%camp.start" prefWidth="180"/>
+                        <TextField fx:id="campEndField" prefWidth="180"/>
+                        <ComboBox fx:id="campTypeCombo" prefWidth="110"/>
+                        <TextField fx:id="campValueField" promptText="%admin.camp.value" prefWidth="70"/>
+                        <TextField fx:id="campHoursField" promptText="%admin.camp.hours" prefWidth="65"/>
+                    </HBox>
+                    <FlowPane hgap="6" vgap="6" prefWrapLength="660" rowValignment="CENTER">
+                        <Label fx:id="campaignFormModeLabel" styleClass="section-subtitle"/>
+                        <Button fx:id="createCampaignButton" text="%admin.action.create_camp" onAction="#onCreateCampaign" styleClass="primary-button"/>
+                        <Button fx:id="saveCampaignButton" onAction="#onSaveCampaign" visible="false" managed="false" styleClass="primary-button"/>
+                        <Button fx:id="cancelCampaignEditButton" onAction="#onCancelCampaignEdit" visible="false" managed="false" styleClass="ghost-button"/>
+                        <Button fx:id="editCampaignButton" onAction="#onEditCampaign" styleClass="secondary-button"/>
+                        <Button fx:id="deactivateCampaignButton" text="%admin.action.deactivate_camp" onAction="#onDeactivateCampaign" styleClass="secondary-button"/>
+                    </FlowPane>
+                    <TableView fx:id="campaignsTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="cNameCol" text="%admin.camp.name" prefWidth="160"/>
+                            <TableColumn fx:id="cScopeCol" text="%admin.col.scope" prefWidth="100"/>
+                            <TableColumn fx:id="cDiscountCol" text="%admin.col.discount" prefWidth="95"/>
+                            <TableColumn fx:id="cWindowCol" text="%admin.col.window" prefWidth="165"/>
+                            <TableColumn fx:id="cActiveCol" text="%orders.col.status" prefWidth="70"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+        </tabs>
+    </TabPane>
+</VBox>
