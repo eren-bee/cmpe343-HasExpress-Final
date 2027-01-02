@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:id="cartRoot"
+      spacing="8.0"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="edu.khas.cmpe343.ui.CartController">
+    <padding>
+        <Insets bottom="6.0" left="4.0" right="4.0" top="2.0" />
+    </padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <Label fx:id="headingLabel" styleClass="section-heading" text="%cart.heading" />
+        <Region HBox.hgrow="ALWAYS" />
+        <Button fx:id="retryButton"
+                mnemonicParsing="false"
+                onAction="#onRefreshCart"
+                styleClass="secondary-button"
+                text="%action.retry" />
+    </HBox>
+
+    <Label fx:id="feedbackLabel" managed="false" styleClass="error-text" visible="false" wrapText="true" />
+
+    <TableView fx:id="cartTable" minHeight="80.0" prefHeight="150.0" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="productColumn" prefWidth="200.0" text="%cart.col.product" />
+            <TableColumn fx:id="qtyColumn" prefWidth="65.0" text="%cart.col.qty" />
+            <TableColumn fx:id="unitPriceColumn" prefWidth="105.0" text="%cart.col.unit" />
+            <TableColumn fx:id="campaignColumn" prefWidth="105.0" text="%cart.col.campaign" />
+            <TableColumn fx:id="vatColumn" prefWidth="85.0" text="%cart.col.vat" />
+            <TableColumn fx:id="lineTotalColumn" prefWidth="115.0" text="%cart.col.total" />
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+        </columnResizePolicy>
+    </TableView>
+
+    <VBox fx:id="unavailableBox" managed="false" spacing="4.0" visible="false" styleClass="unavailable-box">
+        <Label fx:id="unavailableTitleLabel" styleClass="field-label" wrapText="true" />
+        <ListView fx:id="unavailableList" minHeight="40.0" prefHeight="54.0" />
+    </VBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="8.0">
+        <Button fx:id="decreaseQtyButton" disable="true" mnemonicParsing="false" onAction="#onDecreaseQuantity" styleClass="secondary-button" text="-" />
+        <Button fx:id="increaseQtyButton" disable="true" mnemonicParsing="false" onAction="#onIncreaseQuantity" styleClass="secondary-button" text="+" />
+        <Button fx:id="removeItemButton" disable="true" mnemonicParsing="false" onAction="#onRemoveSelected" styleClass="ghost-button" text="%action.remove" />
+        <Region HBox.hgrow="ALWAYS" />
+        <ComboBox fx:id="couponComboBox" prefWidth="210.0" />
+    </HBox>
+
+    <VBox spacing="4.0" styleClass="surface-card">
+        <padding>
+            <Insets bottom="12.0" left="16.0" right="16.0" top="12.0" />
+        </padding>
+        <HBox alignment="CENTER_LEFT" spacing="12.0">
+            <Label fx:id="summaryHeadingLabel" styleClass="field-label" text="%cart.summary.heading" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="grandTotalLabel" styleClass="section-heading" />
+        </HBox>
+        <GridPane hgap="16.0" vgap="2.0">
+            <columnConstraints>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
+            </columnConstraints>
+            <Label fx:id="itemsTotalLabel" styleClass="body-muted" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <Label fx:id="campaignDiscountLabel" styleClass="body-muted" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+            <Label fx:id="loyaltyDiscountLabel" styleClass="body-muted" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <Label fx:id="couponDiscountLabel" styleClass="body-muted" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label fx:id="shippingLabel" styleClass="body-muted" GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.columnSpan="2" />
+        </GridPane>
+        <HBox alignment="CENTER_LEFT" spacing="8.0">
+            <ComboBox fx:id="paymentMethodCombo" prefWidth="140.0" />
+            <ComboBox fx:id="savedCardCombo" prefWidth="210.0" promptText="%wallet.select_card" />
+            <Button fx:id="checkoutButton" mnemonicParsing="false" onAction="#onCompleteCheckout" styleClass="primary-button" text="%cart.checkout.submit" />
+        </HBox>
+    </VBox>
+</VBox>
